@@ -1,0 +1,403 @@
+/* --- COLOR PALETTE --- */
+:root {
+  --light-bg: #F7F7F7;
+  --accent-bg: #EEEEEE;
+  --primary: #929AAB;
+  --dark: #393E46;
+}
+
+body {
+  background-color: var(--light-bg);
+  color: var(--dark);
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+  background-color: var(--accent-bg) !important;
+}
+
+.navbar-brand {
+  color: var(--dark) !important;
+  font-weight: 600;
+}
+
+.navbar-toggler {
+  border: none;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(22,135,167,0.8)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+.navbar-collapse {
+  display: none;
+}
+
+.navbar-collapse.show {
+  display: block;
+  position: absolute;
+  top: 60px;
+  right: 15px;
+  background: var(--accent-bg);
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+  padding: 10px;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.nav-link {
+  color: var(--dark) !important;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  color: var(--primary) !important;
+}
+
+/* --- SEARCH --- */
+.form-control {
+  border: 1px solid var(--dark);
+}
+
+.btn-outline-primary {
+  color: var(--dark);
+  border-color: var(--dark);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--dark);
+  color: #fff;
+}
+
+/* --- CONTAINER --- */
+.container {
+  padding: 20px;
+  font-family: "Marcellus", serif;
+}
+
+.main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  padding: 40px;
+}
+
+.main .left,
+.main .right {
+  flex: 1;
+  min-width: 0;
+}
+
+.left h1 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.right {
+  text-align: center;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.georgerr {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.btns {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.custom-btn.primary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 220px;
+  height: 55px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: var(--primary);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.custom-btn.primary:hover {
+  transform: translateY(-3px);
+  background-color: var(--dark);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+  opacity: 0.9;
+}
+
+
+.card-scroll-container {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 1rem;
+  scrollbar-width: none;
+}
+
+.card-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.card-scroll-container .card {
+  flex: 0 0 calc(25% - 1rem);
+  scroll-snap-align: start;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.card-scroll-container .card img {
+  height: 400px;
+  width: 100%;
+  object-fit: cover;
+}
+
+
+@media (max-width: 992px) {
+  .card-scroll-container .card {
+    flex: 0 0 45%;
+  }
+}
+
+@media (max-width: 600px) {
+  .card-scroll-container .card {
+    flex: 0 0 80%;
+  }
+}
+
+.login {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#myVideo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-form {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 40px 30px;
+  border-radius: 15px;
+  text-align: center;
+  width: 300px;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+.login-form h2 {
+  margin-bottom: 20px;
+  color: var(--dark);
+}
+
+.login-form input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: none;
+  border-radius: 5px;
+  outline: none;
+}
+
+.login-form button {
+  width: 100%;
+  padding: 10px;
+  background-color: var(--primary);
+  border: none;
+  border-radius: 5px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.login-form button:hover {
+  background-color: var(--dark);
+}
+
+.book-lend-card {
+    background-color: var(--accent-bg);
+    border-radius: 10px;
+}
+
+.book-lend-card .form-label {
+    font-weight: 500;
+    color: var(--dark);
+}
+
+.upload-area {
+    border: 2px dashed var(--primary);
+    border-radius: 8px;
+    padding: 20px;
+    height: 250px;
+    background-color: var(--light-bg);
+    transition: background-color 0.3s ease;
+}
+
+.upload-area:hover {
+    background-color: #e9ecef;
+    cursor: pointer;
+}
+
+.upload-area input[type="file"] {
+    display: none;
+}
+
+.upload-area .btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.upload-area .btn-outline-primary:hover {
+    background-color: var(--primary);
+    color: white;
+}
+
+.book-lend-card .form-control,
+.book-lend-card .form-select {
+    border-color: var(--primary);
+}
+
+.book-lend-card .form-control:focus,
+.book-lend-card .form-select:focus {
+    box-shadow: 0 0 0 0.25rem rgba(146, 154, 171, 0.25);
+    border-color: var(--primary);
+}
+
+.custom-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s, color 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.custom-btn.primary {
+    background-color: var(--primary);
+    color: white;
+}
+
+.custom-btn.primary:hover {
+    background-color: var(--dark);
+}
+
+.custom-btn.secondary {
+    background-color: var(--accent-bg);
+    color: var(--dark);
+    border: 1px solid var(--primary);
+}
+
+.custom-btn.secondary:hover {
+    background-color: var(--primary);
+    color: white;
+}
+
+@media (max-width: 767.98px) {
+    .book-lend-card .row > div:first-child {
+        margin-bottom: 1.5rem;
+    }
+}
+
+.dashmain h1, .dashmain h3 {
+  font-family: 'Marcellus', serif;
+}
+.book-cover-small {
+  width: 120px;
+  height: 170px;
+  object-fit: cover;
+}
+.book-item {
+    font-size: 0.9rem;
+}
+.book-item p {
+    line-height: 1.2;
+}
+
+/* Browse Books */
+.book-card {
+  transition: transform 0.2s ease-in-out;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+}
+
+.book-cover-thumb {
+  width: 100%;
+  height: 300px;
+  border-bottom: 1px solid #eee;
+}
+
+.card-body .card-title, .card-body .card-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn-borrow{
+  background-color: var(--primary);
+  color: var(--light-bg);
+}
+
+.btn-borrow:hover{
+  background-color: var(--dark);
+  color: var(--light-bg);
+}
+/* Dim unavailable books */
+.book-card:has(.badge.bg-secondary) { 
+  opacity: 0.7;
+  filter: grayscale(20%);
+}
+/* Fallback for older browsers or if :has() isn't desired */
+/* If a book is explicitly marked as unavailable in your data, you could add a CSS class like this: */
+/* .book-card.unavailable {
+    opacity: 0.7;
+    filter: grayscale(20%);
+} */

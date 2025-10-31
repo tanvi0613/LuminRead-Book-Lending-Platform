@@ -1,0 +1,69 @@
+{% extends "layout.html" %} 
+{% load static %}
+
+{% block title %}
+Home
+{% endblock %}
+
+
+{% block content %}
+<div class="main">
+        <div class="left">
+        <h1>Keep the story going..</h1><br>
+        <p>Don't let the stories just yet. Continue reading your book and immerse yourself <br> in the world of literature.</p>
+    </div>
+    <div class="right">
+        <div class="author">
+            <img src="{% static 'img/georgerr.jpg' %}" alt="author" class="georgerr">
+            <h5>GEORGE RR MARTIN</h5>
+            <p>Author</p>
+        </div>
+        <p style="margin-left: 100px;">I've lived a thousand lives & I've loved a thousand loves. I've walked on distant worlds & seen the end of time, because I read.</p>
+    </div>
+</div>
+
+<div class="btns">
+  <a class="custom-btn primary" href="{% url 'lend' %}">Lend a Book</a>
+  <a class="custom-btn primary" href="{% url 'browse_books' %}">Borrow a Book</a>
+</div>
+
+
+<div class="card-scroll-container">
+  <div class="card">
+    <img src="{% static 'img/mbook1.jpg' %}" class="card-img-top" alt="Book 1">
+    <div class="card-body">
+      <h5 class="card-title">Beauty and the Beast: Disney</h5>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="{% static 'img/mbook2.jpg' %}" class="card-img-top" alt="Book 2">
+    <div class="card-body">
+      <h5 class="card-title">Fire & Blood: A Game of Thrones series</h5>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="{% static 'img/mbook3.jpg' %}" class="card-img-top" alt="Book 3">
+    <div class="card-body">
+      <h5 class="card-title">The Chronicles of Narnia</h5>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="{% static 'img/mbook4.jpg' %}" class="card-img-top" alt="Book 4">
+    <div class="card-body">
+      <h5 class="card-title">Powerless</h5>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="{% static 'img/mbook5.jpg' %}" class="card-img-top" alt="Book 5">
+    <div class="card-body">
+      <h5 class="card-title">A Game of Thrones</h5>
+    </div>
+  </div>
+</div>
+<h4 style="margin-left: 530px;">Scroll left to see more...</h4>
+
+{% endblock %}

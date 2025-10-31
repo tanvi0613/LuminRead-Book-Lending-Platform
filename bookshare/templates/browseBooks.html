@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+{% load static %}
+
+{% block title %}
+{{ page_title }}
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="text-center display-4 mb-5" style="font-family: 'Marcellus', serif;">{{ page_title }}</h1>
+
+    <div class="row">
+        {% if books %}
+            {% for book in books %}
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
+                    <div class="card h-100 shadow-sm book-card">
+                        {% if book.cover_image %}
+                            <img src="{{ book.cover_image.url }}" class="card-img-top book-cover-thumb" alt="{{ book.title }}">
+                        {% else %}
+                            <img src="{% static 'img/placeholder.jpg' %}" class="card-img-top book-cover-thumb" alt="No cover available">
+                        {% endif %}
+                        <div class="card-body d-flex flex-column p-2">
+                            <h5 class="card-title mb-1 fs-6 fw-bold text-truncate">{{ book.title }}</h5>
+                            <p class="card-text text-muted mb-1 small text-truncate">by {{ book.author }}</p>
+                            <div class="mt-auto d-flex justify-content-between align-items-center">
+                                {% if book.is_available %}
+                                    <span class="badge bg-success">Available</span>
+                                    <a href="{% url 'borrow_book' book.id %}" class="btn btn-sm btn-borrow">Borrow</a>
+                                {% else %}
+                                    <span class="badge bg-secondary">Unavailable</span>
+                                    <span class="text-muted small">
+                                        {% if book.borrower %}
+                                            Borrowed
+                                        {% else %}
+                                            Not available
+                                        {% endif %}
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12 text-center">
+                <p class="lead text-muted">No books are currently listed in the library.</p>
+                <a href="{% url 'lend' %}" class="btn custom-btn primary">Be the first to lend a book!</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{# Add a simple placeholder template for borrowing_page_placeholder.html #}
+{# Create [your_app_name]/templates/borrowing_page_placeholder.html with: #}
+{# {% extends "layout.html" %} {% block title %}Borrowing Page{% endblock %} {% block content %}<div class="container my-5"><h1>Borrowing a Book</h1><p>This is a placeholder for the book borrowing page. Functionality to borrow will be added here!</p><a href="{% url 'browse_books' %}" class="btn btn-secondary">Back to Browse</a></div>{% endblock %} #}
+
+{% endblock %}
