@@ -395,6 +395,26 @@ body {
   opacity: 0.7;
   filter: grayscale(20%);
 }
+
+.filter-form {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 10px 20px;
+  background-color: var(--accent-bg);
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+
+.filterform{
+  width:250px;
+  margin-right: 30px;
+  height: 35px;
+  border:2px solid var(--primary);
+  border-radius: 8px;
+}
 /* Fallback for older browsers or if :has() isn't desired */
 /* If a book is explicitly marked as unavailable in your data, you could add a CSS class like this: */
 /* .book-card.unavailable {

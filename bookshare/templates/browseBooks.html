@@ -9,6 +9,30 @@
 <div class="container my-5">
     <h1 class="text-center display-4 mb-5" style="font-family: 'Marcellus', serif;">{{ page_title }}</h1>
 
+    <form method="get" class="filter-form" style="margin-bottom: 20px;">
+        <h3>Apply Filters:</h3>
+        <label for="availability">Availability:</label>
+        <select name="availability" id="availability" class="filterform">
+            <option value="">All</option>
+            <option value="available" {% if request.GET.availability == "available" %}selected{% endif %}>Available</option>
+            <option value="unavailable" {% if request.GET.availability == "unavailable" %}selected{% endif %}>Unavailable</option>
+        </select>
+
+        <label for="author">Author:</label>
+        <input type="text" name="author" id="author" class="filterform" placeholder="Enter author name">
+
+        <label for="condition">Condition:</label>
+        <select name="condition" id="condition" class="filterform">
+            <option value="">All</option>
+            <option value="New" {% if request.GET.condition == "New" %}selected{% endif %}>New</option>
+            <option value="Good" {% if request.GET.condition == "Good" %}selected{% endif %}>Good</option>
+            <option value="Fair" {% if request.GET.condition == "Fair" %}selected{% endif %}>Fair</option>
+            <option value="Worn" {% if request.GET.condition == "Worn" %}selected{% endif %}>Worn</option>
+        </select>
+
+        <button type="submit" class="btn btn-borrow">Apply Filters</button>
+    </form>
+
     <div class="row">
         {% if books %}
             {% for book in books %}

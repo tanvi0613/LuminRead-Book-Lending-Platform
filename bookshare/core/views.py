@@ -10,7 +10,7 @@ from .forms import BookForm
 
 def index(request):
     all_books = Book.objects.all()
-    
+
     context = {
         'books': all_books
     }
@@ -54,13 +54,45 @@ def dashboard(request):
 
 @login_required(login_url='login')
 def browse_books(request):
-    all_books = Book.objects.all().order_by('title')
+    # Fetch all books initially
+    books = Book.objects.all().order_by('title')
+
+    # Get filter parameters from GET request
+    availability = request.GET.get('availability')
+    author = request.GET.get('author')
+    condition = request.GET.get('condition')
+
+    # Apply filters
+    if availability == 'available':
+        books = books.filter(is_available=True)
+    elif availability == 'unavailable':
+        books = books.filter(is_available=False)
+
+    if author:
+        books = books.filter(author__icontains=author)
+
+    if condition:
+        books = books.filter(condition__iexact=condition)
 
     context = {
-        'books': all_books,
+        'books': books,
         'page_title': 'Browse All Books',
     }
     return render(request, 'browseBooks.html', context)
+# def browse_books(request):
+#     all_books = Book.objects.all().order_by('title')
+#     by_availability = Book.objects.filter(is_available = True)
+#     by_condition = Book.objects.filter(condition__isnull = False)
+#     by_author = Book.objects.filter(author__isnull = False)
+
+#     context = {
+#         'books': all_books,
+#         'by_availability': by_availability,
+#         'by_condition': by_condition,
+#         'by_author': by_author,
+#         'page_title': 'Browse All Books',
+#     }
+#     return render(request, 'browseBooks.html', context)
 
 @login_required(login_url='login')
 def lending(request):
@@ -70,30 +102,29 @@ def lending(request):
             book = form.save(commit=False)
             book.lender = request.user
             book.save()
-            return redirect('dashboard') 
+            return redirect('dashboard')
     else:
         form = BookForm()
-        
+
     return render(request, 'lending.html', {'form': form})
 
-@login_required(login_url='login')
 @login_required(login_url='login')
 def borrow_book(request, book_id):
     book = get_object_or_404(Book, pk=book_id)
     if not book.is_available or book.lender == request.user:
         messages.error(request, "This book isn't available to borrow.")
-        return redirect('browse_books') 
+        return redirect('browse_books')
     book.borrower = request.user
     book.is_available = False
     book.due_date = timezone.now().date() + timedelta(days=14)
-    book.save() 
+    book.save()
 
     Notification.objects.create(
         user=request.user,
         book=book,
-        message=f'You have borrowed "{book.title}" from {book.lender.username}. It is due on {book.due_date}.'
+        #message=f'You have borrowed "{book.title}" from {book.lender.username}. It is due on {book.due_date}.'
     )
-    messages.success(request, f'You successfully borrowed "{book.title}"! A reminder has been created.')
+    # messages.success(request, f'You successfully borrowed "{book.title}"! A reminder has been created.')
 
     return redirect('dashboard')
 
@@ -102,22 +133,22 @@ def return_book(request, book_id):
     book = get_object_or_404(Book, pk=book_id)
 
     if book.borrower != request.user:
-        messages.error(request, f"You cannot return a book you didn't borrow.")
+        #messages.error(request, f"You cannot return a book you didn't borrow.")
         return redirect('dashboard')
 
     if book.borrower is None:
-        messages.error(request, f"Error: '{book.title}' is not currently borrowed.")
+        #messages.error(request, f"Error: '{book.title}' is not currently borrowed.")
         return redirect('dashboard')
 
     book.borrower = None
-    book.is_available = True    
+    book.is_available = True
     book.due_date = None
     book.save()
 
     from core.models import Notification
     Notification.objects.filter(book=book, user=request.user, is_read=False).update(is_read=True)
 
-    messages.info(request, f'Thank you for returning "{book.title}"! Notification updated.')
+    #messages.info(request, f'Thank you for returning "{book.title}"! Notification updated.')
     return redirect('dashboard')
 
 def user_logout(request):
