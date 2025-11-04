@@ -39,7 +39,19 @@
                 <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
                     <div class="card h-100 shadow-sm book-card">
                         {% if book.cover_image %}
-                            <img src="{{ book.cover_image.url }}" class="card-img-top book-cover-thumb" alt="{{ book.title }}">
+                            <img 
+                                src="{% if book.cover_image %}{{ book.cover_image.url }}{% else %}{% static 'img/placeholder.jpg' %}{% endif %}" 
+                                class="card-img-top book-cover-thumb view-book-img"
+                                alt="{{ book.title }}"
+                                data-id="{{ book.id }}"
+                                data-title="{{ book.title }}"
+                                data-author="{{ book.author }}"
+                                data-condition="{{ book.condition }}"
+                                data-description="{{ book.short_description|default:'No description available.' }}"
+                                data-availability="{{ book.is_available }}"
+                                data-img="{% if book.cover_image %}{{ book.cover_image.url }}{% else %}{% static 'img/placeholder.jpg' %}{% endif %}"
+                                style="cursor: pointer;"
+                            >
                         {% else %}
                             <img src="{% static 'img/placeholder.jpg' %}" class="card-img-top book-cover-thumb" alt="No cover available">
                         {% endif %}
@@ -74,8 +86,55 @@
     </div>
 </div>
 
-{# Add a simple placeholder template for borrowing_page_placeholder.html #}
-{# Create [your_app_name]/templates/borrowing_page_placeholder.html with: #}
-{# {% extends "layout.html" %} {% block title %}Borrowing Page{% endblock %} {% block content %}<div class="container my-5"><h1>Borrowing a Book</h1><p>This is a placeholder for the book borrowing page. Functionality to borrow will be added here!</p><a href="{% url 'browse_books' %}" class="btn btn-secondary">Back to Browse</a></div>{% endblock %} #}
+<!-- Book Details Modal -->
+<div class="modal fade" id="bookDetailModal" tabindex="-1" aria-labelledby="bookDetailModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="bookDetailModalLabel">Book Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div id="bookDetailContent" class="p-3"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const modal = new bootstrap.Modal(document.getElementById("bookDetailModal"));
+  const modalContent = document.getElementById("bookDetailContent");
+
+  document.querySelectorAll(".view-book-img").forEach(image => {
+    image.addEventListener("click", () => {
+      const title = image.dataset.title;
+      const author = image.dataset.author;
+      const condition = image.dataset.condition || "Not specified";
+      const description = image.dataset.description;
+      const availability = image.dataset.availability === "True" ? "Available" : "Unavailable";
+      const img = image.dataset.img;
+
+      modalContent.innerHTML = `
+        <div class="row">
+          <div class="col-md-4 text-center">
+            <img src="${img}" alt="${title}" class="img-fluid rounded shadow-sm mb-3" style="max-height: 250px; object-fit: cover;">
+          </div>
+          <div class="col-md-8">
+            <h3>${title}</h3>
+            <p><strong>Author:</strong> ${author}</p>
+            <p><strong>Condition:</strong> ${condition}</p>
+            <p><strong>Status:</strong> <span class="badge ${availability === 'Available' ? 'bg-success' : 'bg-secondary'}">${availability}</span></p>
+            <p><strong>Description:</strong><br>${description}</p>
+          </div>
+        </div>
+      `;
+
+      modal.show();
+    });
+  });
+});
+</script>
+
 
 {% endblock %}
